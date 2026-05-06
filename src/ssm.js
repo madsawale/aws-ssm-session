@@ -1,7 +1,7 @@
 import sha256 from "./sha256.js";
 
-const ACK_TYPE = 3;
 const INPUT_TYPE = 1;
+const SIZE_TYPE = 5;
 //const OUTPUT_TYPE = 0;
 
 var messageSequenceNumber = 0;
@@ -276,8 +276,8 @@ var ssm = {
       JSON.stringify(payload),
       "input_stream_data",
       messageSequenceNumber,
-      ACK_TYPE,
-      1
+      SIZE_TYPE,
+      0
     );
     return agentMessageToBuffer(initMessage);
   },
@@ -292,9 +292,9 @@ var ssm = {
     var ackMessage = buildAgentMessage(
       JSON.stringify(payload),
       "acknowledge",
-      sequenceNumber,
-      ACK_TYPE,
-      0
+      0,
+      0,
+      3
     );
     return agentMessageToBuffer(ackMessage);
   },
@@ -305,7 +305,7 @@ var ssm = {
       "input_stream_data",
       sequenceNumber,
       INPUT_TYPE,
-      sequenceNumber == 1 ? 0 : 1
+      0
     );
     return agentMessageToBuffer(inputMessage);
   },
